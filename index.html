@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101326">
+<title>DYB 우주먼지</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--text:#f5f2ff;--muted:#aaa9c5;--line:#ffffff20;--panel:#171a31c9;--lav:#c8c5ff;--gold:#f5dca3}
+*{box-sizing:border-box}body{margin:0;background:#090d1c;color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;overflow:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2}.nebula{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 30%,#7776b43b,transparent 38%),radial-gradient(ellipse at 78% 72%,#8c729b36,transparent 35%),linear-gradient(125deg,#10182b,#17162d 50%,#0b1224)}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:#0c1122a8;backdrop-filter:blur(16px)}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:20px}.brand span{color:var(--lav)}.top{display:flex;gap:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:12px;background:#ffffff08}
+main{height:calc(100vh - 72px);display:grid;grid-template-columns:290px minmax(300px,1fr) 250px;gap:16px;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(18px);box-shadow:0 12px 50px #0003}
+.side{padding:21px;display:flex;flex-direction:column;gap:17px}.eyebrow{font:600 10px 'Space Grotesk';letter-spacing:.16em;color:#bcb9e8;text-transform:uppercase}
+h1{font-size:24px;line-height:1.35;margin:7px 0 4px;letter-spacing:-.05em}p{color:var(--muted);font-size:12px;line-height:1.75;margin:0}
+.stage{display:flex;align-items:center;gap:11px}.orb{width:45px;height:45px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#d8d3ff 8%,#9998d6 30%,#555b87 70%,#252c4a 100%);box-shadow:0 0 25px #b4b1ff55}
+.stage strong{display:block;font-size:13px}.stage small{color:var(--muted);font-size:11px}
+.stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}.stat-label{font-size:11px;color:var(--muted)}.stat-value{font:700 26px 'Space Grotesk';margin-top:4px}.stat-value small{font:500 11px 'Noto Sans KR';color:var(--muted)}
+.center{position:relative;min-width:0;overflow:hidden;border:1px solid #ffffff12;border-radius:20px;background:#10162a38}
+.center-top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:2;color:#cbc8e6;font-size:11px}
+.hint{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#c1bfd8;font-size:11px;background:#11182dcc;border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.dust{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#eeeaff 5%,#c7c3f5 18%,#7779ae 54%,#292f55 100%);box-shadow:0 0 18px #c4c1ff66;animation:float 7s ease-in-out infinite}
+.dust:nth-of-type(2n){background:radial-gradient(circle at 32% 28%,#fff 0%,#fff1d2 7%,#e7d4aa 22%,#95856f 60%,#37364b 100%);box-shadow:0 0 18px #f5dca355}
+@keyframes float{50%{transform:translateY(-8px)}}
+button{font:600 12px 'Noto Sans KR';color:#17182c;background:linear-gradient(135deg,#dedbff,#b9b6ed);border:0;border-radius:11px;padding:11px 13px;cursor:pointer}button.secondary{color:var(--text);background:#ffffff0c;border:1px solid var(--line)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{width:100%}
+.rank-row{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.rank-row:last-child{border:0}.rank-no{font:600 12px 'Space Grotesk';color:var(--gold);width:15px}.rank-name{flex:1;color:#dedbed}.rank-score{font:600 12px 'Space Grotesk';color:#d8d4ff}
+@media(max-width:950px){body{overflow:auto}main{height:auto;min-height:calc(100vh - 72px);grid-template-columns:1fr;padding:10px}.center{height:54vh;min-height:340px;order:-1}.side{padding:17px}.right{display:none}header{padding:0 15px}.hide-mobile{display:none}}
+</style>
+</head>
+<body><div class="nebula"></div><canvas id="stars"></canvas>
+<header><div class="brand">DYB <span>우주먼지</span></div><div class="top"><div class="pill hide-mobile">M2 · MAJOR</div><div class="pill">UNIVERSE OBSERVATORY</div></div></header>
+<main>
+<section class="panel side">
+<div><div class="eyebrow">MY COSMIC PROFILE</div><h1>나의 우주먼지</h1><p>작은 먼지 하나가 모여 반짝이는 별이 됩니다.</p></div>
+<div class="stage"><div class="orb"></div><div><strong>새로운 우주먼지</strong><small>다음 단계까지 500 우주먼지</small></div></div>
+<div class="stat"><div class="stat-label">보유 우주먼지</div><div class="stat-value">0 <small>pt</small></div></div>
+<div class="stat"><div class="stat-label">누적 우주먼지</div><div class="stat-value">0 <small>pt</small></div></div>
+<div><div class="eyebrow" style="margin-bottom:9px">QUICK MENU</div><div class="actions"><button>우주 꾸미기</button><button class="secondary">우주 상점</button></div></div>
+<p style="margin-top:auto;font-size:10px">현재 화면은 초기 디자인 미리보기입니다.</p>
+</section>
+<section class="center" id="universe"><div class="center-top"><span>✦ 공유 우주 · 전체 관측</span><span>확대 / 축소 가능</span></div><div class="hint">우주를 둘러보며 나의 먼지를 찾아보세요</div></section>
+<section class="panel side right">
+<div><div class="eyebrow">DAILY OBSERVATION</div><h1 style="font-size:19px">오늘의 반짝임</h1><p>오늘 가장 많은 우주먼지를 모은 친구</p></div>
+<div class="stat"><div class="stat-label">TODAY'S STAR</div><div class="stat-value" style="font-size:19px">아직 기록 없음</div></div>
+<div><div class="eyebrow" style="margin-bottom:8px">COSMIC RANKING</div><div class="rank-row"><span class="rank-no">01</span><span class="rank-name">순위 데이터 준비 중</span><span class="rank-score">—</span></div><div class="rank-row"><span class="rank-no">02</span><span class="rank-name">학생 데이터 연결 대기</span><span class="rank-score">—</span></div><div class="rank-row"><span class="rank-no">03</span><span class="rank-name">닉네임만 공개됩니다</span><span class="rank-score">—</span></div></div>
+<button class="secondary">오늘 / 전체 순위</button>
+</section></main>
+<script>
+const c=document.getElementById('stars'),x=c.getContext('2d');let dots=[];
+function fit(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);dots=Array.from({length:Math.min(260,Math.floor(innerWidth*innerHeight/6500))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.2+.2,a:Math.random()*.5+.12,p:Math.random()*6.28}))}
+function paint(t){x.clearRect(0,0,innerWidth,innerHeight);for(const s of dots){x.beginPath();x.fillStyle='rgba(230,228,255,'+(s.a*(.72+.28*Math.sin(t/1300+s.p)))+')';x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill()}requestAnimationFrame(paint)}
+addEventListener('resize',fit);fit();requestAnimationFrame(paint);
+const u=document.getElementById('universe');for(let i=0;i<48;i++){let d=document.createElement('i');d.className='dust';let z=3+Math.random()*10;d.style.width=z+'px';d.style.height=z+'px';d.style.left=(4+Math.random()*92)+'%';d.style.top=(12+Math.random()*76)+'%';d.style.animationDelay=(-Math.random()*7)+'s';u.appendChild(d)}
+</script></body></html>
