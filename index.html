@@ -4,10 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d9dafa"><title>DYB 우주먼지</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f0edff;--muted:#b5b3d4;--line:#7776a655;--lav:#b9b5ff;--pink:#f2b9df;--blue:#9edcf5;--gold:#f6d99c}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'Gowun Dodum',sans-serif;background:radial-gradient(ellipse at 18% 24%,#394b83 0%,transparent 38%),radial-gradient(ellipse at 82% 75%,#543b70 0%,transparent 40%),linear-gradient(145deg,#111b3b 0%,#20234a 48%,#17172f 100%);overflow:hidden}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'Jua','Gowun Dodum',sans-serif;background:radial-gradient(ellipse at 18% 24%,#394b83 0%,transparent 38%),radial-gradient(ellipse at 82% 75%,#543b70 0%,transparent 40%),linear-gradient(145deg,#111b3b 0%,#20234a 48%,#17172f 100%);overflow:hidden}
 body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(2px);pointer-events:none;z-index:-1}
 body:before{width:580px;height:580px;left:-180px;top:20%;background:radial-gradient(circle,#a6c8ff35 0%,#8c9de733 40%,transparent 70%)}
 body:after{width:650px;height:650px;right:-180px;bottom:-280px;background:radial-gradient(circle,#e5b7f333 0%,#a98bd933 42%,transparent 72%)}
@@ -42,7 +42,7 @@ h1{font-size:23px;line-height:1.4;margin:7px 0 5px;letter-spacing:-1px;color:#f0
 .custom-layout{grid-template-columns:205px 1fr}.preview-box{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#294e75 0%,#172444 52%,#0c142b 100%)}.preview-box:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#81c9ef22,transparent 70%);filter:blur(8px)}.preview-star,.preview-name{position:relative;z-index:1}.preview-caption{font:800 9px Nunito;letter-spacing:1.5px;color:#8798c7}
 .field-group{padding:11px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff05}.modal-note{border:1px solid #ffffff12}
 
-button{font:700 12px 'Gowun Dodum';color:#fff;background:linear-gradient(135deg,#aaa9e8,#c3a8db);border:0;border-radius:13px;padding:12px 8px;box-shadow:0 5px 12px #aaa5d944;cursor:pointer}
+button{font:400 14px 'Jua','Gowun Dodum';color:#fff;background:linear-gradient(135deg,#aaa9e8,#c3a8db);border:0;border-radius:13px;padding:12px 8px;box-shadow:0 5px 12px #aaa5d944;cursor:pointer}
 button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;box-shadow:none}
  .center{position:relative;min-width:0;overflow:hidden;border:1px solid #5b8ab966;border-radius:27px;background:radial-gradient(ellipse at 50% 53%,#142b3f 0%,#0b1a32 44%,#050b1c 100%);box-shadow:0 15px 45px #02081799}
 .center:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 35% 40%,#3aa2b51c 0%,#1c54751b 22%,transparent 50%),radial-gradient(ellipse at 68% 58%,#536da51b 0%,#293e7018 28%,transparent 58%),linear-gradient(180deg,#02081755,#03081744)}
@@ -83,7 +83,7 @@ button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;b
 .modal-tabs{display:flex;gap:7px;margin:0 0 17px}.modal-tab{padding:8px 13px;border:1px solid #ffffff1c;border-radius:20px;background:#ffffff0b;color:#bcbfdd;box-shadow:none}.modal-tab.active{background:#a8a6ed33;border-color:#aaa9e888;color:#fff}
 .shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.shop-item{padding:15px;border:1px solid #a9b5e52c;border-radius:17px;background:linear-gradient(145deg,#ffffff0d,#ffffff05)}.item-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#8e9bdc44,#d4a9e044);font-size:22px;margin-bottom:10px}.shop-item strong{display:block;color:#f0edff;font-size:13px}.shop-item p{font-size:10px;margin:4px 0 12px}.item-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font:900 12px Nunito;color:#ffe0a0}.buy-btn{padding:8px 12px;font-size:10px;border-radius:10px}
 .balance-line{padding:12px 14px;margin-bottom:15px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff16;display:flex;justify-content:space-between;color:#c9c7e7;font-size:11px}.balance-line strong{color:#ffe0a0;font:900 15px Nunito}
-.custom-layout{display:grid;grid-template-columns:190px 1fr;gap:18px}.preview-box{min-height:220px;border-radius:18px;border:1px solid #a9b5e544;background:radial-gradient(circle at 50% 48%,#294e75,#101a35 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.preview-star{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#d9d3ff 17%,#8d9de0 48%,#3a4d83 80%);box-shadow:0 0 22px #a7c8ff99,0 0 48px #8e8de866}.preview-name{font-size:12px;color:#e9e6ff}.custom-fields{display:flex;flex-direction:column;gap:14px}.field-label{display:block;color:#c9c8e4;font-size:11px;margin-bottom:7px}.name-input{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #ffffff2b;background:#090f22;color:#fff;font:12px 'Gowun Dodum'}.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:29px;height:29px;border-radius:50%;border:2px solid #ffffff55;padding:0;box-shadow:none}.swatch.selected{outline:2px solid #fff;outline-offset:3px}.shape-options{display:flex;gap:7px;flex-wrap:wrap}.shape-btn{padding:8px 11px;background:#ffffff0d;border:1px solid #ffffff22;color:#d8d8ef;box-shadow:none;border-radius:10px;font-size:10px}.shape-btn.selected{background:#aaa9e844;border-color:#c9c4ff;color:#fff}.modal-note{margin-top:15px;padding:10px 12px;border-radius:12px;background:#ffffff08;color:#aeb3d2;font-size:10px;line-height:1.7}.modal-primary{margin-top:16px;width:100%;padding:12px;border-radius:12px}
+.custom-layout{display:grid;grid-template-columns:190px 1fr;gap:18px}.preview-box{min-height:220px;border-radius:18px;border:1px solid #a9b5e544;background:radial-gradient(circle at 50% 48%,#294e75,#101a35 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.preview-star{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#d9d3ff 17%,#8d9de0 48%,#3a4d83 80%);box-shadow:0 0 22px #a7c8ff99,0 0 48px #8e8de866}.preview-name{font-size:12px;color:#e9e6ff}.custom-fields{display:flex;flex-direction:column;gap:14px}.field-label{display:block;color:#c9c8e4;font-size:11px;margin-bottom:7px}.name-input{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #ffffff2b;background:#090f22;color:#fff;font:14px 'Jua','Gowun Dodum'}.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:29px;height:29px;border-radius:50%;border:2px solid #ffffff55;padding:0;box-shadow:none}.swatch.selected{outline:2px solid #fff;outline-offset:3px}.shape-options{display:flex;gap:7px;flex-wrap:wrap}.shape-btn{padding:8px 11px;background:#ffffff0d;border:1px solid #ffffff22;color:#d8d8ef;box-shadow:none;border-radius:10px;font-size:10px}.shape-btn.selected{background:#aaa9e844;border-color:#c9c4ff;color:#fff}.modal-note{margin-top:15px;padding:10px 12px;border-radius:12px;background:#ffffff08;color:#aeb3d2;font-size:10px;line-height:1.7}.modal-primary{margin-top:16px;width:100%;padding:12px;border-radius:12px}
 @media(max-width:620px){.shop-grid{grid-template-columns:1fr}.custom-layout{grid-template-columns:1fr}.preview-box{min-height:150px}.universe-legend{display:none}.top-action{padding:8px 9px}.modal{padding:18px}}
 
 /* Cosmic dust v2: richer particle forms, palette, labels and camera controls */
@@ -103,6 +103,44 @@ button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;b
 .zoom-controls button{width:32px;height:30px;padding:0;border-radius:9px;background:#aab9e522;border:1px solid #c4d8ff33;box-shadow:none;font:800 17px Nunito;color:#e9efff}.zoom-controls button:hover{background:#9eb8e955}.zoom-level{min-width:42px;text-align:center;font:800 10px Nunito;color:#d6ddfa}
 #universe.show-labels .dust-label{display:block}
 @media(max-width:620px){.zoom-controls{top:48px;right:10px}.zoom-controls button{width:29px;height:28px}}
+
+/* Rounded typography and fully interactive customization */
+body,button,input,.modal,.modal-sub,.modal-note{font-family:'Jua','Gowun Dodum',sans-serif}
+h1,.modal-title,.brand{font-family:'Jua','Nunito',sans-serif;letter-spacing:0}
+button{font-weight:400}
+.customize-modal{width:min(760px,100%)}
+.custom-layout{display:grid;grid-template-columns:minmax(190px,.78fr) minmax(0,1.22fr);gap:16px;align-items:stretch}
+.custom-fields{display:flex;flex-direction:column;gap:10px;min-width:0}
+.preview-box{min-height:340px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;border-radius:20px;background:radial-gradient(ellipse at 50% 48%,#31547a 0%,#172747 52%,#0a132a 100%);border:1px solid #9bbfff44}
+.preview-box:before,.preview-box:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.preview-box:before{width:230px;height:230px;background:radial-gradient(circle,#78c8ed26,transparent 68%);filter:blur(8px)}
+.preview-box:after{width:160px;height:160px;border:1px solid #b9d9ff20;box-shadow:0 0 35px #9dcfff12}
+.preview-caption,.preview-name,.preview-hint{position:relative;z-index:2}
+.preview-caption{font:800 10px Nunito;letter-spacing:2px;color:#a9c4e9}
+.preview-name{font-size:17px;color:#f5f0ff;text-shadow:0 2px 12px #0009}
+.preview-hint{font-size:10px;color:#9aadd0}
+.preview-star{--preview-color:#8f9ff0;--preview-glow:#8f9ff0;position:relative;z-index:2;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 5%,#fff9 9%,var(--preview-color) 35%,#263b70 88%);box-shadow:0 0 18px 5px color-mix(in srgb,var(--preview-glow) 45%,transparent),0 0 55px 18px color-mix(in srgb,var(--preview-glow) 28%,transparent),inset -13px -15px 22px #09132b88;transition:all .22s ease}
+.preview-star:before{content:"";position:absolute;inset:13px;border:1px solid #ffffff70;border-radius:50%;box-shadow:inset 0 0 15px #fff5}
+.preview-star:after{content:"";position:absolute;width:13px;height:13px;right:5px;top:2px;border-radius:50%;background:#fff;box-shadow:0 0 13px 5px var(--preview-glow)}
+.preview-star.shape-star{border-radius:0;clip-path:polygon(50% 0,61% 34%,98% 35%,68% 57%,79% 96%,50% 74%,21% 96%,32% 57%,2% 35%,39% 34%)}
+.preview-star.shape-crystal{border-radius:0;clip-path:polygon(50% 0,87% 25%,100% 62%,50% 100%,0 62%,13% 25%)}
+.preview-star.shape-heart{border-radius:0;clip-path:polygon(50% 92%,10% 55%,4% 31%,18% 12%,37% 12%,50% 30%,63% 12%,82% 12%,96% 31%,90% 55%)}
+.preview-star.shape-ring{border-radius:50%;background:radial-gradient(circle,transparent 0 27%,var(--preview-color) 30% 39%,#fff 42%,var(--preview-color) 50%,transparent 64%);box-shadow:0 0 25px 8px var(--preview-glow)}
+.preview-star.shape-comet{border-radius:50%;box-shadow:-30px 0 28px -10px var(--preview-glow),-13px 0 20px -5px var(--preview-color),0 0 25px 7px var(--preview-glow)}
+.preview-star.shape-flower{border-radius:50%;clip-path:polygon(50% 0,61% 20%,82% 9%,80% 32%,100% 50%,80% 62%,90% 85%,65% 82%,50% 100%,36% 82%,10% 90%,19% 64%,0 50%,19% 35%,10% 10%,37% 20%)}
+.preview-star.shape-moon{border-radius:50%;clip-path:circle(48%);mask-image:radial-gradient(circle at 68% 34%,transparent 0 35%,#000 37%)}
+.field-group{padding:13px;border:1px solid #ffffff1b;border-radius:15px;background:linear-gradient(145deg,#ffffff0c,#ffffff04)}
+.field-label{font-size:13px;color:#e2def8;margin-bottom:9px}
+.swatches{gap:11px 12px}
+.swatch{width:27px;height:27px;border:2px solid #ffffff70;transition:transform .15s,outline .15s}
+.swatch:hover{transform:scale(1.15)}
+.swatch.selected{outline:2px solid #fff;outline-offset:3px;transform:scale(1.08)}
+.shape-options{gap:7px}
+.shape-btn{font-size:12px;padding:8px 12px;border-radius:12px}
+.shape-btn.selected{background:linear-gradient(135deg,#9daee866,#d3a7e866);border-color:#e4dcff}
+.name-input{font-size:14px;border-radius:13px}
+.modal-primary{font-size:15px;padding:14px}
+@media(max-width:620px){.custom-layout{grid-template-columns:1fr}.preview-box{min-height:220px}.customize-modal{padding:17px}.preview-star{width:78px;height:78px}}
 </style></head>
 <body>
 <header><div class="brand">DYB <span>우주먼지</span></div><div class="top"><div class="pill hide-mobile">M2 · MAJOR</div><button class="top-action" id="headerCustomize">✦ 꾸미기</button><button class="top-action" id="headerShop">상점 <span class="coin">180 P</span></button><div class="avatar-mini">반</div></div></header>
@@ -117,8 +155,22 @@ button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;b
 <div class="stat"><div class="stat-label">TODAY'S STAR</div><div class="stat-value" style="font-size:19px">달토끼 ✨</div><p>오늘 +85 우주먼지 획득!</p></div>
 <div><div class="rank-head"><div class="eyebrow">COSMIC RANKING</div><span>TOP 5</span></div><div class="rank-row"><span class="rank-no">01</span><span class="rank-name">🌙 달토끼</span><span class="rank-score">1,280</span></div><div class="rank-row"><span class="rank-no">02</span><span class="rank-name">🫧 소다별</span><span class="rank-score">1,145</span></div><div class="rank-row"><span class="rank-no">03</span><span class="rank-name">🐻 구름곰</span><span class="rank-score">980</span></div><div class="rank-row"><span class="rank-no">04</span><span class="rank-name">🍮 푸딩행성</span><span class="rank-score">860</span></div><div class="rank-row"><span class="rank-no">05</span><span class="rank-name">🌷 봄날먼지</span><span class="rank-score">745</span></div></div><button class="secondary" id="rankingToggle">오늘의 순위 보기　↗</button></section>
 </main>
-<div class="modal-backdrop" id="customizeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="customTitle"><div class="modal-head"><div><div class="eyebrow">PERSONALIZE YOUR STAR</div><div class="modal-title" id="customTitle">나만의 우주 꾸미기</div><div class="modal-sub">나만의 색과 이름으로 별을 꾸며보세요.</div></div><button class="close-modal" data-close aria-label="닫기">×</button></div>
-<div class="custom-layout"><div class="preview-box"><div class="preview-caption">YOUR COSMIC DUST</div><div class="preview-star" id="previewStar"></div><div class="preview-name" id="previewName">반짝먼지</div></div><div class="custom-fields"><div class="field-group"><label class="field-label" for="nickname">나의 별 이름</label><input class="name-input" id="nickname" maxlength="10" value="반짝먼지"></div></div><div class="field-group"><span class="field-label">별 색상</span><div class="swatches"><button class="swatch selected" data-color="#8f9ff0" style="background:#8f9ff0"></button><button class="swatch" data-color="#e79bce" style="background:#e79bce"></button><button class="swatch" data-color="#62c9ed" style="background:#62c9ed"></button><button class="swatch" data-color="#f0c477" style="background:#f0c477"></button><button class="swatch" data-color="#8bd6c1" style="background:#8bd6c1"></button><button class="swatch" data-color="#c2a0ed" style="background:#c2a0ed"></button></div></div><div class="field-group"><span class="field-label">별 모양</span><div class="shape-options"><button class="shape-btn selected" data-shape="round">구형</button><button class="shape-btn" data-shape="star">별</button><button class="shape-btn" data-shape="crystal">수정</button><button class="shape-btn" data-shape="heart">하트</button></div></div></div></div><div class="modal-note">꾸미기 미리보기예요. 실제 학생별 저장 기능은 계정·데이터베이스 연결 단계에서 적용할 예정입니다.</div><button class="modal-primary" data-close>확인</button></div></div>
+<div class="modal-backdrop" id="customizeModal"><div class="modal customize-modal" role="dialog" aria-modal="true" aria-labelledby="customTitle">
+<div class="modal-head"><div><div class="eyebrow">PERSONALIZE YOUR STAR</div><div class="modal-title" id="customTitle">나만의 우주 꾸미기</div><div class="modal-sub">색상과 형태를 고르면 별에 바로 반영돼요.</div></div><button class="close-modal" data-close aria-label="닫기">×</button></div>
+<div class="custom-layout">
+ <div class="preview-box"><div class="preview-caption">LIVE PREVIEW</div><div class="preview-aura"></div><div class="preview-star shape-round" id="previewStar"><i></i><b></b></div><div class="preview-name" id="previewName">반짝먼지</div><div class="preview-hint">선택한 모습 미리보기</div></div>
+ <div class="custom-fields">
+  <div class="field-group"><label class="field-label" for="nickname">나의 별 이름</label><input class="name-input" id="nickname" maxlength="10" value="반짝먼지" placeholder="별 이름을 입력해 주세요"></div>
+  <div class="field-group"><span class="field-label">별 색상 · 12가지</span><div class="swatches">
+   <button class="swatch selected" data-color="#8f9ff0" style="background:#8f9ff0" aria-label="라벤더 블루"></button><button class="swatch" data-color="#e79bce" style="background:#e79bce" aria-label="핑크"></button><button class="swatch" data-color="#62c9ed" style="background:#62c9ed" aria-label="아쿠아"></button><button class="swatch" data-color="#f0c477" style="background:#f0c477" aria-label="골드"></button><button class="swatch" data-color="#8bd6c1" style="background:#8bd6c1" aria-label="민트"></button><button class="swatch" data-color="#c2a0ed" style="background:#c2a0ed" aria-label="보라"></button><button class="swatch" data-color="#f28f86" style="background:#f28f86" aria-label="코랄"></button><button class="swatch" data-color="#8cb8e8" style="background:#8cb8e8" aria-label="스카이"></button><button class="swatch" data-color="#d4df91" style="background:#d4df91" aria-label="라임"></button><button class="swatch" data-color="#d9b4a7" style="background:#d9b4a7" aria-label="로즈 베이지"></button><button class="swatch" data-color="#9dadd0" style="background:#9dadd0" aria-label="실버"></button><button class="swatch" data-color="#b6a0d9" style="background:#b6a0d9" aria-label="라일락"></button>
+  </div></div>
+  <div class="field-group"><span class="field-label">별 모양 · 8가지</span><div class="shape-options">
+   <button class="shape-btn selected" data-shape="round">구형</button><button class="shape-btn" data-shape="star">별</button><button class="shape-btn" data-shape="crystal">수정</button><button class="shape-btn" data-shape="heart">하트</button><button class="shape-btn" data-shape="ring">고리</button><button class="shape-btn" data-shape="comet">혜성</button><button class="shape-btn" data-shape="flower">꽃</button><button class="shape-btn" data-shape="moon">초승달</button>
+  </div></div>
+ </div>
+</div>
+<div class="modal-note">선택한 꾸미기는 현재 화면 미리보기로 적용돼요. 학생 계정에 영구 저장하는 기능은 데이터베이스 연결 후 활성화됩니다.</div><button class="modal-primary" id="applyCustomize">이 모습으로 꾸미기</button>
+</div></div>
 <div class="modal-backdrop" id="shopModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="shopTitle"><div class="modal-head"><div><div class="eyebrow">COSMIC MARKET</div><div class="modal-title" id="shopTitle">우주 상점</div><div class="modal-sub">모은 우주먼지로 작은 혜택을 교환해요.</div></div><button class="close-modal" data-close aria-label="닫기">×</button></div>
 <div class="balance-line"><span>✦ 사용 가능한 우주먼지</span><strong>180 P</strong></div><div class="shop-feature"><div class="shop-feature-icon">🎟️</div><div class="shop-feature-copy"><b>모은 별가루로 혜택을 교환해요</b><small>신청 후 선생님 승인 시 사용 가능해요.</small><span class="feature-tag">TODAY'S RECOMMEND</span></div></div><div class="modal-tabs"><button class="modal-tab active" data-category="all">전체</button><button class="modal-tab" data-category="test">시험</button><button class="modal-tab" data-category="homework">학습</button></div>
 <div class="shop-grid"><div class="shop-item" data-kind="homework"><div class="item-icon">📘</div><strong>숙제 1개 면제권</strong><p>숙제 하나를 면제받을 수 있어요.</p><div class="item-foot"><span class="price">120 P</span><button class="buy-btn" data-item="숙제 1개 면제권">신청하기</button></div></div><div class="shop-item" data-kind="test"><div class="item-icon">📝</div><strong>단어시험 면제권</strong><p>선생님 확인 후 사용할 수 있어요.</p><div class="item-foot"><span class="price">250 P</span><button class="buy-btn" data-item="단어시험 면제권">신청하기</button></div></div><div class="shop-item" data-kind="test"><div class="item-icon">🌟</div><strong>재시험 면제권</strong><p>재시험 대상일 때 신청할 수 있어요.</p><div class="item-foot"><span class="price">400 P</span><button class="buy-btn" data-item="재시험 면제권">신청하기</button></div></div><div class="shop-item" data-kind="homework"><div class="item-icon">☁️</div><strong>구두 면제권</strong><p>구두 확인을 한 번 면제받아요.</p><div class="item-foot"><span class="price">180 P</span><button class="buy-btn" data-item="구두 면제권">신청하기</button></div></div></div><div class="modal-note">샘플 상점 화면입니다. 신청 버튼은 현재 예시 안내만 표시하며, 실제 포인트 차감이나 주문은 처리되지 않습니다.</div></div></div>
@@ -229,9 +281,28 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 [customModal,shopModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)hideModal(m)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideModal(customModal);hideModal(shopModal)}});
 const nick=document.getElementById('nickname'),pname=document.getElementById('previewName'),pstar=document.getElementById('previewStar');
-nick.addEventListener('input',()=>pname.textContent=nick.value||'나의 별');
-document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const color=b.dataset.color;pstar.style.background='radial-gradient(circle at 30% 25%,#fff,'+color+' 22%,#263b70 85%)';pstar.style.boxShadow='0 0 22px '+color+'99,0 0 48px '+color+'66'}));
-document.querySelectorAll('.shape-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.shape-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');pstar.style.clipPath=b.dataset.shape==='star'?'polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 35%)':b.dataset.shape==='crystal'?'polygon(50% 0%,90% 25%,78% 85%,50% 100%,22% 85%,10% 25%)':b.dataset.shape==='heart'?'path("M 50 90 C 10 60 0 35 20 18 C 35 5 48 20 50 28 C 60 5 85 5 96 25 C 110 50 80 75 50 90")':'none'}));
+let chosenColor='#8f9ff0',chosenShape='round';
+function renderPreview(){
+ pname.textContent=nick.value.trim()||'나의 별';
+ pstar.className='preview-star shape-'+chosenShape;
+ pstar.style.setProperty('--preview-color',chosenColor);
+ pstar.style.setProperty('--preview-glow',chosenColor);
+}
+nick.addEventListener('input',renderPreview);
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');chosenColor=b.dataset.color;renderPreview();
+}));
+document.querySelectorAll('.shape-btn').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.shape-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');chosenShape=b.dataset.shape;renderPreview();
+}));
+document.getElementById('applyCustomize').addEventListener('click',()=>{
+ const own=world.querySelector('.dust.mine');
+ if(own){own.className='dust mine form-'+chosenShape;own.style.setProperty('--dust-core',chosenColor);own.style.setProperty('--dust-mid',chosenColor);own.style.setProperty('--dust-glow',chosenColor);own.title=(nick.value.trim()||'나의 별');}
+ const ownLabel=own&&own.nextElementSibling;
+ if(ownLabel&&ownLabel.classList.contains('dust-label'))ownLabel.textContent=nick.value.trim()||'나의 별';
+ hideModal(customModal);
+});
+renderPreview();
 document.querySelectorAll('.modal-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.modal-tab').forEach(x=>x.classList.remove('active'));tab.classList.add('active');document.querySelectorAll('.shop-item').forEach(item=>item.style.display=tab.dataset.category==='all'||item.dataset.kind===tab.dataset.category?'block':'none')}));
 document.querySelectorAll('.buy-btn').forEach(b=>b.addEventListener('click',()=>alert(b.dataset.item+' 신청 화면은 실제 학생 계정과 주문 시스템 연결 후 활성화됩니다.')));
 document.getElementById('rankingToggle').addEventListener('click',()=>alert('오늘 / 전체 순위 전환은 실제 랭킹 데이터 연결 후 활성화됩니다.'));
