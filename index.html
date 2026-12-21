@@ -146,6 +146,27 @@ const u=document.getElementById('universe');
 const sampleStudents=[["반짝먼지",680,"mine"],["달토끼",1280,""],["소다별",1145,""],["구름곰",980,""],["푸딩행성",860,""],["봄날먼지",745,""],["복숭아별",720,""],["초코혜성",690,""],["솜사탕",650,""],["별사탕",610,""],["우주고양이",590,""],["라벤더문",560,""],["반달곰",530,""],["핑크구름",510,""],["밀키웨이",480,""],["작은혜성",450,""],["민트초코",420,""],["달빛소다",390,""],["꼬마별",360,""],["구름젤리",330,""],["은하수",300,""],["밤하늘",270,""],["오로라",240,""],["별가루",210,""]];
 sampleStudents.forEach((student,i)=>{const d=document.createElement('i');d.className='dust '+student[2];d.style.left=(5+Math.random()*90)+'%';d.style.top=(12+Math.random()*76)+'%';d.style.animationDelay=(-Math.random()*4)+'s';d.title=student[0]+' · '+student[1].toLocaleString()+' pt';u.appendChild(d);if(i<5||student[2]==='mine'){const label=document.createElement('span');label.className='dust-label';label.textContent=student[0];label.style.left=d.style.left;label.style.top=d.style.top;u.appendChild(label)}});
 
+
+// Google Sheets public-data connection (JSONP keeps the public display read-only).
+const DYB_API_URL='https://script.google.com/macros/s/AKfycbxi_TXRJY3q_ssaM7QUKQpltsB9_9zVZHX0pGUkUDavEidwK6-5ak_HvEI9zwYnqd9d/exec';
+(function loadRegisteredStars(){
+ const cb='dybStars_'+Date.now();
+ window[cb]=data=>{
+  try{
+   if(data&&data.ok&&Array.isArray(data.students)&&data.students.length){
+    u.querySelectorAll('.dust,.dust-label').forEach(el=>el.remove());
+    data.students.forEach((student,i)=>{
+     const d=document.createElement('i');d.className='dust'+(i===0?' mine':'');
+     d.style.left=(5+Math.random()*90)+'%';d.style.top=(12+Math.random()*76)+'%';d.style.animationDelay=(-Math.random()*4)+'s';d.title=student.nickname;u.appendChild(d);
+     if(i<8){const label=document.createElement('span');label.className='dust-label';label.textContent=student.nickname;label.style.left=d.style.left;label.style.top=d.style.top;u.appendChild(label);}
+    });
+    const count=u.querySelector('.center-top span:last-child');if(count)count.textContent='별 '+data.students.length+'개 관측 중';
+    const tag=document.querySelector('.demo-tag');if(tag)tag.textContent='LIVE UNIVERSE · 실시간 등록 별';
+   }
+  } finally {delete window[cb];script.remove();}
+ };
+ const script=document.createElement('script');script.src=DYB_API_URL+'?action=public&callback='+cb;script.onerror=()=>{delete window[cb];script.remove();};document.head.appendChild(script);
+})();
 const customModal=document.getElementById('customizeModal'),shopModal=document.getElementById('shopModal');
 function showModal(el){el.classList.add('show')}function hideModal(el){el.classList.remove('show')}
 ['openCustomize','headerCustomize'].forEach(id=>document.getElementById(id).addEventListener('click',()=>showModal(customModal)));
