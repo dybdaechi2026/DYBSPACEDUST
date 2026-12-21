@@ -206,7 +206,8 @@ const DYB_API_URL='https://script.google.com/macros/s/AKfycbxi_TXRJY3q_ssaM7QUKQ
  const script=document.createElement('script');script.src=DYB_API_URL+'?action=public&callback='+cb;script.onerror=()=>{delete window[cb];script.remove();};document.head.appendChild(script);
 })();
 // Student registration form POST: private fields are kept out of the URL.
-document.getElementById('registerStudentBtn').addEventListener('click',()=>{
+const registerButton=document.getElementById('registerStudentBtn');
+if(registerButton) registerButton.addEventListener('click',()=>{
  const realName=document.getElementById('realName').value.trim();
  const className=document.getElementById('className').value.trim();
  const nicknameReg=document.getElementById('registerNickname').value.trim();
