@@ -74,7 +74,7 @@ function balance_(id){return rows_(TAB.ledger).filter(r=>String(r[2])===String(i
 function active_(v){return v===true||String(v).toUpperCase()==='TRUE';}
 function stage_(points){const s=rows_(TAB.settings).map(r=>[String(r[0]),Number(r[1])]);let result='먼지';for(const [k,n] of s){if(points>=n)result=({stage_dust:'먼지',stage_meteor:'운석',stage_comet:'혜성',stage_star:'별',stage_supernova:'초신성'})[k]||result;}return result;}
 function publicData_(){
-  const students=rows_(TAB.students).filter(r=>active_(r[8])&&r[3]).map(r=>({studentId:String(r[0]),nickname:String(r[3]),color:String(r[5]||'#8f9ff0'),shape:String(r[6]||'round'),points:balance_(r[0]),stage:stage_(balance_(r[0]))}));
+  const students=rows_(TAB.students).filter(r=>active_(r[8])&&r[3]).map(r=>({nickname:String(r[3]),color:String(r[5]||'#8f9ff0'),shape:String(r[6]||'round'),points:balance_(r[0]),stage:stage_(balance_(r[0]))}));
   students.sort((a,b)=>b.points-a.points);
   const today=Utilities.formatDate(new Date(),Session.getScriptTimeZone(),'yyyy-MM-dd');
   const daily=rows_(TAB.ledger).filter(r=>r[1] instanceof Date&&Utilities.formatDate(r[1],Session.getScriptTimeZone(),'yyyy-MM-dd')===today);
