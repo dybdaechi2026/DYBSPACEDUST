@@ -86,7 +86,10 @@ function doGet(e) {
 function doPost(e) {
   let body = {};
   try {
-    body = JSON.parse((e.postData && e.postData.contents) || '{}');
+    const raw = (e.postData && e.postData.contents) || '';
+    if (e.parameter && e.parameter.payload) body = JSON.parse(e.parameter.payload);
+    else if (raw.indexOf('payload=') === 0) body = JSON.parse(decodeURIComponent(raw.slice(8).replace(/\\+/g, ' ')));
+    else body = JSON.parse(raw || '{}');
     const a = body.action;
     let result;
     if (a === 'register') result = registerStudent_(body);
