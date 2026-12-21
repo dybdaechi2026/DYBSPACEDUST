@@ -317,7 +317,7 @@ async function loadLiveUniverse(){
  try{
   const data=await jsonp('public');if(!data.ok)throw new Error(data.error||'API 오류');publicSnapshot=data;
   world.querySelectorAll('.dust,.dust-label').forEach(el=>el.remove());
-  data.students.forEach((student,i)=>{const before=world.children.length;addDust(student.nickname,student.points,i===0,i);const d=world.children[before];if(d){d.style.setProperty('--dust-core',student.color);d.style.setProperty('--dust-mid',student.color);d.style.setProperty('--dust-glow',student.color);d.className='dust form-'+(student.shape||'round')+(currentStudent&&student.studentId===currentStudent.studentId?' mine':'');}});
+  data.students.forEach((student,i)=>{const before=world.children.length;addDust(student.nickname,student.points,i===0,i);const d=world.children[before];if(d){d.style.setProperty('--dust-core',student.color);d.style.setProperty('--dust-mid',student.color);d.style.setProperty('--dust-glow',student.color);d.className='dust form-'+(student.shape||'round')+(currentStudent&&student.nickname===currentStudent.nickname?' mine':'');}});
   const count=u.querySelector('.center-top span:last-child');if(count)count.textContent='별 '+data.students.length+'개 관측 중';
   const tag=document.querySelector('.demo-tag');if(tag)tag.textContent='LIVE UNIVERSE · 실시간 등록 별';
   if(data.todayTop){const stat=document.querySelector('.right .stat-value');if(stat)stat.textContent=data.todayTop.nickname+' ✨';const p=document.querySelector('.right .stat p');if(p)p.textContent='오늘 +'+data.todayTop.points+' 우주먼지 획득!';}
