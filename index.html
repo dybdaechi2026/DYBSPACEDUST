@@ -11,7 +11,7 @@
 body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(2px);pointer-events:none;z-index:-1}
 body:before{width:580px;height:580px;left:-180px;top:20%;background:radial-gradient(circle,#a6c8ff35 0%,#8c9de733 40%,transparent 70%)}
 body:after{width:650px;height:650px;right:-180px;bottom:-280px;background:radial-gradient(circle,#e5b7f333 0%,#a98bd933 42%,transparent 72%)}
-#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 header{height:76px;padding:0 34px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;background:#11172dbb;backdrop-filter:blur(18px);position:relative;z-index:5}
  .brand{font:900 21px Nunito,sans-serif;letter-spacing:-.7px;color:#f0edff}.brand span{color:#c7b8ff}
 .brand:before{content:"✦";display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:12px;background:linear-gradient(145deg,#b7cafa,#f5cde0);color:white;box-shadow:0 4px 12px #9a9bca55}
@@ -29,17 +29,18 @@ h1{font-size:23px;line-height:1.4;margin:7px 0 5px;letter-spacing:-1px;color:#f0
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 button{font:700 12px 'Gowun Dodum';color:#fff;background:linear-gradient(135deg,#aaa9e8,#c3a8db);border:0;border-radius:13px;padding:12px 8px;box-shadow:0 5px 12px #aaa5d944;cursor:pointer}
 button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;box-shadow:none}
- .center{position:relative;min-width:0;overflow:hidden;border:1px solid #75cde655;border-radius:27px;background:radial-gradient(ellipse at 22% 34%,#147f9a99 0%,#17617d66 18%,transparent 47%),radial-gradient(ellipse at 68% 70%,#274d8d99 0%,#27386e66 26%,transparent 56%),radial-gradient(ellipse at 50% 48%,#287a8b55 0%,transparent 62%),linear-gradient(145deg,#071b39 0%,#092b4a 42%,#101b42 100%);box-shadow:0 15px 45px #02081799}
- .center:before{content:"";position:absolute;inset:-8%;background:radial-gradient(ellipse at 32% 45%,#61d6e733 0%,#4aa6bd22 20%,transparent 48%),radial-gradient(ellipse at 74% 24%,#427acb33 0%,transparent 36%),radial-gradient(ellipse at 48% 83%,#4b6fba33 0%,transparent 42%);filter:blur(22px);pointer-events:none;z-index:1}
- .center-top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:3;color:#e1dcff;font-size:11px}
+ .center{position:relative;min-width:0;overflow:hidden;border:1px solid #5b8ab966;border-radius:27px;background:radial-gradient(ellipse at 50% 53%,#234c70 0%,#142b4c 44%,#09172f 100%);box-shadow:0 15px 45px #02081799}
+.center:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 35% 40%,#5cc7d72b 0%,#2e89a52a 22%,transparent 50%),radial-gradient(ellipse at 68% 58%,#7995d52b 0%,#465e9b22 28%,transparent 58%),linear-gradient(180deg,#08142a33,#0b153322)}
+.center-top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:3;color:#e1dcff;font-size:11px}
  .hint{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#e5e0ff;font-size:11px;background:#171b38c9;border:1px solid #c7c4ff44;border-radius:30px;padding:10px 17px;box-shadow:0 5px 18px #05081766;z-index:3}
-.dust{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffffff 0%,#dffcff 9%,#77eaff 23%,#31b8df 42%,#176eae 66%,#0b2b59 88%);border:1px solid #b9f7ff88;box-shadow:inset -5px -6px 10px #061c4d99,inset 2px 2px 7px #ffffffaa,0 0 10px 3px #53dfff99,0 0 24px 8px #2b9edb66;filter:saturate(1.3);animation:float 7s ease-in-out infinite;z-index:2;opacity:1}
-.dust:before{content:"";position:absolute;inset:-95%;border-radius:50%;background:radial-gradient(circle,#65eaff22 0%,#2aa8d522 28%,transparent 68%);z-index:-1}
-.dust:after{content:"";position:absolute;right:-13%;top:-18%;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 7px 3px #b8f6ff,0 0 15px 5px #55d9ff;z-index:3}
-.dust:nth-of-type(3n){background:radial-gradient(circle at 35% 32%,#fff7ff 0%,#f3d9ff 10%,#d68ce8 26%,#8a64c5 56%,#27366e 88%);box-shadow:inset -5px -6px 10px #29204e99,inset 2px 2px 7px #ffffffaa,0 0 10px 3px #d18bff99,0 0 24px 8px #9b6cdb66}
-.dust:nth-of-type(4n){background:radial-gradient(circle at 35% 32%,#ffffff 0%,#d9faff 10%,#7de5f5 27%,#369cce 57%,#1b3e78 88%);box-shadow:inset -5px -6px 10px #10244c99,inset 2px 2px 7px #ffffffaa,0 0 10px 3px #6ceaff99,0 0 24px 8px #329bd966}
-.dust:nth-of-type(5n){background:radial-gradient(circle at 35% 32%,#fffdf2 0%,#fff0d0 10%,#eecb8e 27%,#b68a64 57%,#3d3763 88%);box-shadow:inset -5px -6px 10px #3b2a4c99,inset 2px 2px 7px #ffffffaa,0 0 10px 3px #ffdf9a99,0 0 24px 8px #d8a76a66}
-.dust.mine{box-shadow:inset -7px -8px 13px #252c6288,inset 3px 3px 9px #fff9,0 0 18px 6px #d5ceffbb,0 0 38px 14px #aaa2ff88!important;z-index:3}
+.dust{position:absolute;border-radius:50%;width:7px;height:7px;background:radial-gradient(circle,#fff 0%,#fff8df 20%,#f9d58c 45%,#e5a95e 70%,transparent 100%);box-shadow:0 0 5px 2px #fff0bdcc,0 0 13px 5px #f6c87988;z-index:2;animation:starPulse 3.6s ease-in-out infinite}
+.dust:before{content:"";position:absolute;left:50%;top:-160%;width:1px;height:420%;transform:translateX(-50%);background:linear-gradient(transparent,#fff9d9dd,transparent);box-shadow:0 0 4px #fff8d8}
+.dust:after{content:"";position:absolute;top:50%;left:-160%;height:1px;width:420%;transform:translateY(-50%);background:linear-gradient(90deg,transparent,#fff9d9dd,transparent);box-shadow:0 0 4px #fff8d8}
+.dust:nth-of-type(3n){background:radial-gradient(circle,#fff 0%,#f8eaff 22%,#e2b7ff 52%,transparent 100%);box-shadow:0 0 5px 2px #f4d9ffcc,0 0 14px 5px #c18dff88}
+.dust:nth-of-type(4n){background:radial-gradient(circle,#fff 0%,#dffaff 22%,#75dfff 52%,transparent 100%);box-shadow:0 0 5px 2px #c8f6ffcc,0 0 14px 5px #54caff88}
+.dust:nth-of-type(5n){background:radial-gradient(circle,#fff 0%,#fff2d7 22%,#ffc56e 52%,transparent 100%);box-shadow:0 0 5px 2px #ffe9bccc,0 0 14px 5px #ffbd6488}
+.dust.mine{width:12px!important;height:12px!important;box-shadow:0 0 8px 4px #fff3d6,0 0 24px 10px #f5d58a99!important;z-index:4}
+@keyframes starPulse{0%,100%{opacity:.75;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .planet{position:absolute;border-radius:50%;z-index:1;opacity:.88}
 .planet.one{width:92px;height:92px;right:13%;top:23%;background:radial-gradient(circle at 30% 28%,#fff5dc,#efc8d1 45%,#c5a9d7 78%);box-shadow:inset -12px -10px 18px #a88db655,0 10px 25px #9d8fbd44}
@@ -50,7 +51,7 @@ button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;b
  .rank-row{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #ffffff20;font-size:12px}.rank-row:last-child{border:0}.rank-no{font:900 12px Nunito;color:#f0c9ff;width:17px}.rank-name{flex:1;color:#e1dcf8}.rank-score{font:900 12px Nunito;color:#c9c1ff}
 @media(max-width:950px){body{overflow:auto}main{height:auto;min-height:calc(100vh - 76px);grid-template-columns:1fr;padding:10px}.center{height:55vh;min-height:350px;order:-1}.side{padding:17px}.right{display:none}header{padding:0 15px}.hide-mobile{display:none}}
   .demo-tag{position:absolute;top:54px;left:20px;z-index:4;background:#202347cc;border:1px solid #c7c4ff55;border-radius:20px;padding:6px 11px;font-size:10px;color:#e4ddff}.dust-label{position:absolute;z-index:4;transform:translate(-50%,-145%);font:700 10px Nunito,sans-serif;color:#77749d;background:#ffffffc9;border:1px solid #fff;border-radius:12px;padding:4px 7px;white-space:nowrap;box-shadow:0 3px 10px #9993}.dust.mine{filter:blur(4px) saturate(1.35)!important;opacity:1!important;box-shadow:0 0 24px 10px #c9c5ff88,0 0 58px 25px #a9b5ff66!important;z-index:3}</style></head>
-<body><canvas id="stars"></canvas>
+<body>
 <header><div class="brand">DYB <span>우주먼지</span></div><div class="top"><div class="pill hide-mobile">M2 · MAJOR</div><div class="pill">✧ MY LITTLE UNIVERSE</div></div></header>
 <main>
 <section class="panel side"><div><div class="eyebrow">MY COSMIC PROFILE</div><h1>나의 우주먼지</h1><p>작은 반짝임이 모여 나만의 별이 돼요.</p></div>
@@ -58,19 +59,31 @@ button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;b
 <div class="stat"><div class="stat-label">보유 우주먼지</div><div class="stat-value">180 <small>pt</small></div></div>
 <div class="stat"><div class="stat-label">누적 우주먼지</div><div class="stat-value">680 <small>pt</small></div></div>
 <div><div class="eyebrow" style="margin-bottom:9px">QUICK MENU</div><div class="actions"><button>✧ 우주 꾸미기</button><button class="secondary">우주 상점</button></div></div><p style="margin-top:auto;font-size:10px">지금은 우주를 준비하는 중이에요.</p></section>
-<section class="center" id="universe"><div class="center-top"><span>✦ 함께 만드는 우리들의 우주</span><span>별 24개 관측 중</span></div><div class="demo-tag">SAMPLE UNIVERSE · 가상 데이터</div><div class="planet one"></div><div class="planet two"></div><span class="spark" style="left:25%;top:22%">✦</span><span class="spark" style="left:70%;top:56%;font-size:14px">✧</span><span class="spark" style="left:43%;top:75%;font-size:16px">✦</span><div class="hint">반짝이는 별들 사이에서 나의 먼지를 찾아보세요 ✧</div></section>
+<section class="center" id="universe"><canvas id="stars"></canvas><div class="center-top"><span>✦ 함께 만드는 우리들의 우주</span><span>별 24개 관측 중</span></div><div class="demo-tag">SAMPLE UNIVERSE · 가상 데이터</div><div class="hint">반짝이는 별들 사이에서 나의 먼지를 찾아보세요 ✧</div></section>
 <section class="panel side right"><div><div class="eyebrow">DAILY OBSERVATION</div><h1 style="font-size:19px">오늘의 반짝임</h1><p>오늘 가장 빛나는 친구는 누구일까요?</p></div>
 <div class="stat"><div class="stat-label">TODAY'S STAR</div><div class="stat-value" style="font-size:19px">달토끼 ✨</div><p>오늘 +85 우주먼지 획득!</p></div>
 <div><div class="eyebrow" style="margin-bottom:8px">COSMIC RANKING</div><div class="rank-row"><span class="rank-no">01</span><span class="rank-name">🌙 달토끼</span><span class="rank-score">1,280</span></div><div class="rank-row"><span class="rank-no">02</span><span class="rank-name">🫧 소다별</span><span class="rank-score">1,145</span></div><div class="rank-row"><span class="rank-no">03</span><span class="rank-name">🐻 구름곰</span><span class="rank-score">980</span></div><div class="rank-row"><span class="rank-no">04</span><span class="rank-name">🍮 푸딩행성</span><span class="rank-score">860</span></div><div class="rank-row"><span class="rank-no">05</span><span class="rank-name">🌷 봄날먼지</span><span class="rank-score">745</span></div></div><button class="secondary">오늘 / 전체 순위</button></section>
 </main>
 <script>
-const c=document.getElementById('stars'),x=c.getContext('2d');let dots=[];
-function fit(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);dots=Array.from({length:Math.min(1250,Math.floor(innerWidth*innerHeight/1100))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.25,a:Math.random()*.62+.18,p:Math.random()*6.28,h:[180,190,200,215,270,300][Math.floor(Math.random()*6)]}))}
-function paint(t){x.clearRect(0,0,innerWidth,innerHeight);for(const s of dots){const tw=.68+.32*Math.sin(t/950+s.p);x.beginPath();x.fillStyle='hsla('+s.h+',85%,82%,'+(s.a*tw)+')';x.shadowColor='hsla('+s.h+',100%,70%,.7)';x.shadowBlur=s.r>1.1?7:2;x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill()}x.shadowBlur=0;requestAnimationFrame(paint)}
-addEventListener('resize',fit);fit();requestAnimationFrame(paint);
-const u=document.getElementById('universe');for(let i=0;i<68;i++){let d=document.createElement('i');d.className='dust';let z=4+Math.random()*12;d.style.width=z+'px';d.style.height=z+'px';d.style.left=(4+Math.random()*92)+'%';d.style.top=(12+Math.random()*76)+'%';d.style.animationDelay=(-Math.random()*7)+'s';u.appendChild(d)}
-
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+const universe=document.getElementById('universe');
+let stars=[],clouds=[];
+function resizeSpace(){
+ const w=universe.clientWidth,h=universe.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ clouds=[];
+ const palettes=[['#4fc4d8','#286f91'],['#6b8ed0','#304e86'],['#9b78c5','#4a3b78'],['#d2a16a','#74516b']];
+ for(let i=0;i<34;i++){const p=palettes[i%palettes.length];clouds.push({x:Math.random()*w,y:Math.random()*h,rx:55+Math.random()*150,ry:35+Math.random()*100,c:p[0],a:.035+Math.random()*.055,rot:Math.random()*Math.PI})}
+ stars=Array.from({length:Math.min(1800,Math.floor(w*h/170))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.05+.18,a:.25+Math.random()*.7,h:[38,48,190,200,210,225,275,290][Math.floor(Math.random()*8)],phase:Math.random()*6.28,spike:Math.random()<.08}));
+}
+function draw(t){
+ const w=universe.clientWidth,h=universe.clientHeight;ctx.clearRect(0,0,w,h);
+ for(const n of clouds){const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.rx);g.addColorStop(0,n.c+n.a.toString(16).slice(2));g.addColorStop(1,'transparent');ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.rot);ctx.scale(1,n.ry/n.rx);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,n.rx,0,Math.PI*2);ctx.fill();ctx.restore()}
+ for(const q of stars){const tw=.72+.28*Math.sin(t/1100+q.phase);ctx.globalAlpha=q.a*tw;ctx.fillStyle=q.h<100?'#ffe6b5':q.h<220?'#a9edff':q.h<260?'#c5d5ff':'#e7c5ff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=q.spike?9:2;ctx.beginPath();ctx.arc(q.x,q.y,q.r*(q.spike?1.6:1),0,Math.PI*2);ctx.fill();if(q.spike){ctx.globalAlpha=.45*tw;ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(q.x-7,q.y);ctx.lineTo(q.x+7,q.y);ctx.moveTo(q.x,q.y-7);ctx.lineTo(q.x,q.y+7);ctx.stroke()}}
+ ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(draw);
+}
+resizeSpace();addEventListener('resize',resizeSpace);requestAnimationFrame(draw);
+const u=document.getElementById('universe');
 const sampleStudents=[["반짝먼지",680,"mine"],["달토끼",1280,""],["소다별",1145,""],["구름곰",980,""],["푸딩행성",860,""],["봄날먼지",745,""],["복숭아별",720,""],["초코혜성",690,""],["솜사탕",650,""],["별사탕",610,""],["우주고양이",590,""],["라벤더문",560,""],["반달곰",530,""],["핑크구름",510,""],["밀키웨이",480,""],["작은혜성",450,""],["민트초코",420,""],["달빛소다",390,""],["꼬마별",360,""],["구름젤리",330,""],["은하수",300,""],["밤하늘",270,""],["오로라",240,""],["별가루",210,""]];
-const palette=["#a99aff","#ed91d0","#67c9f2","#f1bd72","#8ddbc7"];
-sampleStudents.forEach((student,i)=>{const d=document.createElement('i');d.className='dust '+student[2];const z=student[2]==='mine'?52:(student[1]>900?42:22+Math.random()*18);d.style.width=z+'px';d.style.height=z+'px';d.style.left=(5+Math.random()*90)+'%';d.style.top=(15+Math.random()*70)+'%';d.style.animationDelay=(-Math.random()*7)+'s';d.style.filter='saturate(1.2)';d.style.opacity='1';d.title=student[0]+' · '+student[1].toLocaleString()+' pt';u.appendChild(d);if(i<5||student[2]==='mine'){const label=document.createElement('span');label.className='dust-label';label.textContent=student[0];label.style.left=d.style.left;label.style.top=d.style.top;u.appendChild(label)}});
+sampleStudents.forEach((student,i)=>{const d=document.createElement('i');d.className='dust '+student[2];d.style.left=(5+Math.random()*90)+'%';d.style.top=(12+Math.random()*76)+'%';d.style.animationDelay=(-Math.random()*4)+'s';d.title=student[0]+' · '+student[1].toLocaleString()+' pt';u.appendChild(d);if(i<5||student[2]==='mine'){const label=document.createElement('span');label.className='dust-label';label.textContent=student[0];label.style.left=d.style.left;label.style.top=d.style.top;u.appendChild(label)}});
 </script></body></html>
