@@ -231,8 +231,19 @@ function addDust(name,points,isMine=false,index=0){
  const label=document.createElement('span');label.className='dust-label';label.textContent=name;label.style.left=x+'%';label.style.top=y+'%';world.appendChild(label);
  d.addEventListener('click',()=>{u.classList.add('show-labels');label.style.display='block';setTimeout(()=>{if(zoom<2.35)label.style.display='none'},2200)});
 }
-const sampleStudents=[["반짝먼지",680],["달토끼",1280],["소다별",1145],["구름곰",980],["푸딩행성",860],["봄날먼지",745],["복숭아별",720],["초코혜성",690],["솜사탕",650],["별사탕",610],["우주고양이",590],["라벤더문",560],["반달곰",530],["핑크구름",510],["밀키웨이",480],["작은혜성",450],["민트초코",420],["달빛소다",390],["꼬마별",360],["구름젤리",330],["은하수",300],["밤하늘",270],["오로라",240],["별가루",210]];
-sampleStudents.forEach((student,i)=>addDust(student[0],student[1],i===0,i));
+// 30개 데모 별: 실제 계정/학생번호가 아닌 화면·디자인 확인용 샘플
+const sampleStudents=[
+ ["반짝먼지",1680,"#fff0c8","round"],["달토끼",1280,"#f4ddff","heart"],["소다별",1145,"#dffaff","star"],["구름곰",980,"#ffe0ed","crystal"],["푸딩행성",860,"#fff4b8","ring"],
+ ["봄날먼지",745,"#ddfff0","comet"],["복숭아별",720,"#ffe0ed","heart"],["초코혜성",690,"#fff0d8","comet"],["솜사탕",650,"#f0e1ff","round"],["별사탕",610,"#fff4b8","star"],
+ ["우주고양이",590,"#e0e8ff","crystal"],["라벤더문",560,"#f4ddff","ring"],["반달곰",530,"#dcf5ec","round"],["핑크구름",510,"#fbe1ff","heart"],["밀키웨이",480,"#e2f7ff","comet"],
+ ["작은혜성",450,"#fff0d8","comet"],["민트초코",420,"#dcf5ec","crystal"],["달빛소다",390,"#dffaff","ring"],["꼬마별",360,"#fff4b8","star"],["구름젤리",330,"#f0e1ff","round"],
+ ["은하수",300,"#e0e8ff","ring"],["밤하늘",270,"#9aa9e8","crystal"],["오로라",240,"#a5e8df","comet"],["별가루",210,"#fbe1ff","star"],["유성우",190,"#dffaff","comet"],
+ ["초승달",175,"#fff0d8","ring"],["푸른성운",160,"#9edcf5","crystal"],["딸기우유",145,"#f2b9df","heart"],["은빛여우",120,"#d7dafa","star"],["새벽별",95,"#c2a8ff","round"]
+];
+sampleStudents.forEach((student,i)=>{
+ const before=world.children.length;addDust(student[0],student[1],false,i);
+ const d=world.children[before];if(d){d.style.setProperty('--dust-core',student[2]);d.style.setProperty('--dust-mid',student[2]);d.style.setProperty('--dust-glow',student[2]);d.className='dust form-'+student[3];}
+});
 let zoom=1;const minZoom=1,maxZoom=4.2;
 function setZoom(next){zoom=Math.max(minZoom,Math.min(maxZoom,next));world.style.transform='scale('+zoom+')';document.getElementById('zoomLevel').textContent=Math.round(zoom*100)+'%';u.classList.toggle('show-labels',zoom>=2.35)}
 document.getElementById('zoomIn').addEventListener('click',()=>setZoom(zoom+.35));
@@ -317,9 +328,12 @@ async function loadLiveUniverse(){
  try{
   const data=await jsonp('public');if(!data.ok)throw new Error(data.error||'API 오류');publicSnapshot=data;
   world.querySelectorAll('.dust,.dust-label').forEach(el=>el.remove());
-  data.students.forEach((student,i)=>{const before=world.children.length;addDust(student.nickname,student.points,i===0,i);const d=world.children[before];if(d){d.style.setProperty('--dust-core',student.color);d.style.setProperty('--dust-mid',student.color);d.style.setProperty('--dust-glow',student.color);d.className='dust form-'+(student.shape||'round')+(currentStudent&&student.nickname===currentStudent.nickname?' mine':'');}});
-  const count=u.querySelector('.center-top span:last-child');if(count)count.textContent='별 '+data.students.length+'개 관측 중';
-  const tag=document.querySelector('.demo-tag');if(tag)tag.textContent='LIVE UNIVERSE · 실시간 등록 별';
+  if(data.students.length){
+   world.querySelectorAll('.dust,.dust-label').forEach(el=>el.remove());
+   data.students.forEach((student,i)=>{const before=world.children.length;addDust(student.nickname,student.points,i===0,i);const d=world.children[before];if(d){d.style.setProperty('--dust-core',student.color);d.style.setProperty('--dust-mid',student.color);d.style.setProperty('--dust-glow',student.color);d.className='dust form-'+(student.shape||'round')+(currentStudent&&student.nickname===currentStudent.nickname?' mine':'');}});
+  }
+  const count=u.querySelector('.center-top span:last-child');if(count)count.textContent='별 '+(data.students.length||30)+'개 관측 중';
+  const tag=document.querySelector('.demo-tag');if(tag)tag.textContent=data.students.length?'LIVE UNIVERSE · 실시간 등록 별':'DEMO UNIVERSE · 샘플 별 30개';
   if(data.todayTop){const stat=document.querySelector('.right .stat-value');if(stat)stat.textContent=data.todayTop.nickname+' ✨';const p=document.querySelector('.right .stat p');if(p)p.textContent='오늘 +'+data.todayTop.points+' 우주먼지 획득!';}
   const rank=document.querySelectorAll('.rank-row');data.students.slice(0,5).forEach((st,i)=>{if(rank[i]){rank[i].querySelector('.rank-name').textContent=st.nickname;rank[i].querySelector('.rank-score').textContent=Number(st.points).toLocaleString();}});
   const shop=data.shop||[];const grid=document.querySelector('.shop-grid');if(grid&&shop.length){grid.innerHTML=shop.map(item=>'<div class="shop-item" data-kind="all"><div class="item-icon">🎟️</div><strong>'+safeText(item.itemName)+'</strong><p>'+safeText(item.description)+'</p><div class="item-foot"><span class="price">'+item.cost+' P</span><button class="buy-btn" data-item="'+safeText(item.itemId)+'">신청하기</button></div></div>').join('');bindShopButtons();}
