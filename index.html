@@ -167,6 +167,21 @@ const DYB_API_URL='https://script.google.com/macros/s/AKfycbxi_TXRJY3q_ssaM7QUKQ
  };
  const script=document.createElement('script');script.src=DYB_API_URL+'?action=public&callback='+cb;script.onerror=()=>{delete window[cb];script.remove();};document.head.appendChild(script);
 })();
+// Student registration form POST: private fields are kept out of the URL.
+document.getElementById('registerStudentBtn').addEventListener('click',()=>{
+ const realName=document.getElementById('realName').value.trim();
+ const className=document.getElementById('className').value.trim();
+ const nicknameReg=document.getElementById('registerNickname').value.trim();
+ const pinReg=document.getElementById('registerPin').value.trim();
+ const msg=document.getElementById('registerMessage');
+ if(!realName||!className||!nicknameReg||!/^\d{4}$/.test(pinReg)){msg.textContent='이름, 반, 별 이름과 숫자 4자리 PIN을 모두 입력해 주세요.';return;}
+ let frame=document.getElementById('dybRegisterFrame');
+ if(!frame){frame=document.createElement('iframe');frame.name='dybRegisterFrame';frame.id='dybRegisterFrame';frame.style.display='none';document.body.appendChild(frame);}
+ const form=document.createElement('form');form.method='POST';form.action=DYB_API_URL;form.target='dybRegisterFrame';form.style.display='none';
+ const input=document.createElement('input');input.name='payload';input.value=JSON.stringify({action:'register',realName,className,nickname:nicknameReg,pin:pinReg});form.appendChild(input);document.body.appendChild(form);
+ msg.textContent='등록 정보를 전송하고 있어요…';form.submit();
+ setTimeout(()=>{msg.textContent='등록 요청을 보냈어요. 등록 여부는 선생님 시트에서 확인해 주세요.';form.remove();},1800);
+});
 const customModal=document.getElementById('customizeModal'),shopModal=document.getElementById('shopModal');
 function showModal(el){el.classList.add('show')}function hideModal(el){el.classList.remove('show')}
 ['openCustomize','headerCustomize'].forEach(id=>document.getElementById(id).addEventListener('click',()=>showModal(customModal)));
