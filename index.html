@@ -29,8 +29,8 @@ h1{font-size:23px;line-height:1.4;margin:7px 0 5px;letter-spacing:-1px;color:#f0
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 button{font:700 12px 'Gowun Dodum';color:#fff;background:linear-gradient(135deg,#aaa9e8,#c3a8db);border:0;border-radius:13px;padding:12px 8px;box-shadow:0 5px 12px #aaa5d944;cursor:pointer}
 button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;box-shadow:none}
- .center{position:relative;min-width:0;overflow:hidden;border:1px solid #5b8ab966;border-radius:27px;background:radial-gradient(ellipse at 50% 53%,#234c70 0%,#142b4c 44%,#09172f 100%);box-shadow:0 15px 45px #02081799}
-.center:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 35% 40%,#5cc7d72b 0%,#2e89a52a 22%,transparent 50%),radial-gradient(ellipse at 68% 58%,#7995d52b 0%,#465e9b22 28%,transparent 58%),linear-gradient(180deg,#08142a33,#0b153322)}
+ .center{position:relative;min-width:0;overflow:hidden;border:1px solid #5b8ab966;border-radius:27px;background:radial-gradient(ellipse at 50% 53%,#142b3f 0%,#0b1a32 44%,#050b1c 100%);box-shadow:0 15px 45px #02081799}
+.center:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 35% 40%,#3aa2b51c 0%,#1c54751b 22%,transparent 50%),radial-gradient(ellipse at 68% 58%,#536da51b 0%,#293e7018 28%,transparent 58%),linear-gradient(180deg,#02081755,#03081744)}
 .center-top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:3;color:#e1dcff;font-size:11px}
  .hint{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#e5e0ff;font-size:11px;background:#171b38c9;border:1px solid #c7c4ff44;border-radius:30px;padding:10px 17px;box-shadow:0 5px 18px #05081766;z-index:3}
 .dust{position:absolute;border-radius:50%;width:7px;height:7px;background:radial-gradient(circle,#fff 0%,#fff8df 20%,#f9d58c 45%,#e5a95e 70%,transparent 100%);box-shadow:0 0 5px 2px #fff0bdcc,0 0 13px 5px #f6c87988;z-index:2;animation:starPulse 3.6s ease-in-out infinite}
@@ -72,7 +72,7 @@ function resizeSpace(){
  const w=universe.clientWidth,h=universe.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
  canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
  const colors=['80,211,224','54,151,190','74,119,186','116,103,178','177,139,194','220,174,125'];
- clouds=Array.from({length:85},()=>({x:Math.random()*w,y:Math.random()*h,rx:45+Math.random()*170,ry:22+Math.random()*100,c:colors[Math.floor(Math.random()*colors.length)],a:.035+Math.random()*.075,rot:Math.random()*Math.PI}));
+ clouds=Array.from({length:85},()=>({x:Math.random()*w,y:Math.random()*h,rx:45+Math.random()*170,ry:22+Math.random()*100,c:colors[Math.floor(Math.random()*colors.length)],a:.025+Math.random()*.055,rot:Math.random()*Math.PI}));
  dustLanes=Array.from({length:9},()=>({x:Math.random()*w,y:Math.random()*h,rx:100+Math.random()*170,ry:20+Math.random()*45,rot:Math.random()*Math.PI}));
  stars=Array.from({length:Math.min(2100,Math.floor(w*h/130))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.05+.15,a:.25+Math.random()*.72,h:[38,43,48,190,200,210,220,275,290][Math.floor(Math.random()*9)],phase:Math.random()*6.28,spike:Math.random()<.055}));
 }
@@ -81,13 +81,13 @@ function draw(t){
  // Layered nebula clouds: broad color fields with smaller luminous wisps.
  for(const n of clouds){
   const g=ctx.createRadialGradient(0,0,0,0,0,n.rx);
-  g.addColorStop(0,'rgba('+n.c+','+n.a+')');g.addColorStop(.38,'rgba('+n.c+','+(n.a*.55)+')');g.addColorStop(1,'rgba('+n.c+',0)');
+  g.addColorStop(0,'rgba('+n.c+','+(n.a*.78)+')');g.addColorStop(.38,'rgba('+n.c+','+(n.a*.34)+')');g.addColorStop(1,'rgba('+n.c+',0)');
   ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.rot);ctx.scale(1,n.ry/n.rx);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,n.rx,0,Math.PI*2);ctx.fill();ctx.restore();
  }
  // Subtle dark gas lanes give the nebula depth and mottled texture.
  for(const n of dustLanes){
   const g=ctx.createRadialGradient(0,0,0,0,0,n.rx);
-  g.addColorStop(0,'rgba(3,10,28,.34)');g.addColorStop(1,'rgba(3,10,28,0)');
+  g.addColorStop(0,'rgba(1,5,18,.48)');g.addColorStop(1,'rgba(3,10,28,0)');
   ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.rot);ctx.scale(1,n.ry/n.rx);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,n.rx,0,Math.PI*2);ctx.fill();ctx.restore();
  }
  // Fine star dust.
