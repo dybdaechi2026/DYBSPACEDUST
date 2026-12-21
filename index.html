@@ -85,6 +85,24 @@ button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;b
 .balance-line{padding:12px 14px;margin-bottom:15px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff16;display:flex;justify-content:space-between;color:#c9c7e7;font-size:11px}.balance-line strong{color:#ffe0a0;font:900 15px Nunito}
 .custom-layout{display:grid;grid-template-columns:190px 1fr;gap:18px}.preview-box{min-height:220px;border-radius:18px;border:1px solid #a9b5e544;background:radial-gradient(circle at 50% 48%,#294e75,#101a35 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.preview-star{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#d9d3ff 17%,#8d9de0 48%,#3a4d83 80%);box-shadow:0 0 22px #a7c8ff99,0 0 48px #8e8de866}.preview-name{font-size:12px;color:#e9e6ff}.custom-fields{display:flex;flex-direction:column;gap:14px}.field-label{display:block;color:#c9c8e4;font-size:11px;margin-bottom:7px}.name-input{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #ffffff2b;background:#090f22;color:#fff;font:12px 'Gowun Dodum'}.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:29px;height:29px;border-radius:50%;border:2px solid #ffffff55;padding:0;box-shadow:none}.swatch.selected{outline:2px solid #fff;outline-offset:3px}.shape-options{display:flex;gap:7px;flex-wrap:wrap}.shape-btn{padding:8px 11px;background:#ffffff0d;border:1px solid #ffffff22;color:#d8d8ef;box-shadow:none;border-radius:10px;font-size:10px}.shape-btn.selected{background:#aaa9e844;border-color:#c9c4ff;color:#fff}.modal-note{margin-top:15px;padding:10px 12px;border-radius:12px;background:#ffffff08;color:#aeb3d2;font-size:10px;line-height:1.7}.modal-primary{margin-top:16px;width:100%;padding:12px;border-radius:12px}
 @media(max-width:620px){.shop-grid{grid-template-columns:1fr}.custom-layout{grid-template-columns:1fr}.preview-box{min-height:150px}.universe-legend{display:none}.top-action{padding:8px 9px}.modal{padding:18px}}
+
+/* Cosmic dust v2: richer particle forms, palette, labels and camera controls */
+.dust{--dust-core:#fff0c8;--dust-mid:#e5a95e;--dust-glow:#f6c879;position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--dust-core) 18%,var(--dust-mid) 52%,transparent 78%);box-shadow:0 0 7px 2px var(--dust-core),0 0 17px 6px var(--dust-glow);z-index:2;animation:starPulse 4s ease-in-out infinite}
+.dust:before{content:"";position:absolute;inset:-5px;border:1px solid color-mix(in srgb,var(--dust-mid) 70%,transparent);border-radius:50%;transform:rotate(35deg) scaleX(.62);box-shadow:0 0 8px var(--dust-glow)}
+.dust:after{content:"";position:absolute;width:3px;height:3px;right:-5px;top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 7px 3px var(--dust-glow)}
+.dust.form-crystal{border-radius:2px;transform:rotate(45deg) scale(.9);clip-path:polygon(50% 0,88% 28%,100% 65%,50% 100%,0 65%,12% 28%)}
+.dust.form-star{border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 96%,50% 73%,21% 96%,32% 57%,2% 35%,39% 35%)}
+.dust.form-heart{border-radius:0;clip-path:polygon(50% 90%,12% 55%,5% 32%,18% 12%,37% 12%,50% 30%,63% 12%,82% 12%,95% 32%,88% 55%)}
+.dust.form-ring{border-radius:50%;background:radial-gradient(circle,transparent 0 30%,var(--dust-core) 34% 43%,var(--dust-mid) 55%,transparent 72%);box-shadow:0 0 13px 5px var(--dust-glow)}
+.dust.form-comet{border-radius:50%;box-shadow:-13px 0 13px -5px var(--dust-glow),0 0 9px 3px var(--dust-core),0 0 20px 7px var(--dust-glow)}
+.dust-label{display:none;position:absolute;z-index:7;transform:translate(-50%,-190%);font:700 11px 'Gowun Dodum',sans-serif;letter-spacing:.1px;color:#f3f0ff;background:linear-gradient(135deg,#172443eF,#342b55eF);border:1px solid #a9c9ff77;border-radius:9px;padding:6px 10px;white-space:nowrap;box-shadow:0 4px 16px #03081799,0 0 12px #9ebfff22;backdrop-filter:blur(9px);pointer-events:none}
+.dust-label:after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:#25294b;border-right:1px solid #a9c9ff77;border-bottom:1px solid #a9c9ff77;transform:translateX(-50%) rotate(45deg)}
+#universeWorld{position:absolute;inset:0;z-index:2;transform-origin:50% 50%;transition:transform .22s ease;pointer-events:none}
+#universeWorld .dust{pointer-events:auto;cursor:pointer}
+.zoom-controls{position:absolute;right:16px;top:52px;z-index:8;display:flex;align-items:center;gap:5px;padding:5px;border:1px solid #9bb9e555;border-radius:14px;background:#09152bd9;box-shadow:0 5px 18px #02081777;backdrop-filter:blur(12px)}
+.zoom-controls button{width:32px;height:30px;padding:0;border-radius:9px;background:#aab9e522;border:1px solid #c4d8ff33;box-shadow:none;font:800 17px Nunito;color:#e9efff}.zoom-controls button:hover{background:#9eb8e955}.zoom-level{min-width:42px;text-align:center;font:800 10px Nunito;color:#d6ddfa}
+#universe.show-labels .dust-label{display:block}
+@media(max-width:620px){.zoom-controls{top:48px;right:10px}.zoom-controls button{width:29px;height:28px}}
 </style></head>
 <body>
 <header><div class="brand">DYB <span>우주먼지</span></div><div class="top"><div class="pill hide-mobile">M2 · MAJOR</div><button class="top-action" id="headerCustomize">✦ 꾸미기</button><button class="top-action" id="headerShop">상점 <span class="coin">180 P</span></button><div class="avatar-mini">반</div></div></header>
@@ -94,7 +112,7 @@ button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;b
 <div class="stat"><div class="stat-label">보유 우주먼지</div><div class="stat-value">180 <small>pt</small></div></div>
 <div class="stat"><div class="stat-label">누적 우주먼지</div><div class="stat-value">680 <small>pt</small></div><div class="progress-track"><span style="width:58%"></span></div><div class="progress-caption"><span>현재 단계</span><span>다음 단계까지 320 pt</span></div></div>
 <div><div class="eyebrow" style="margin-bottom:9px">MY UNIVERSE</div><div class="actions"><button class="menu-card" id="openCustomize"><span class="menu-icon">✧</span><b>우주 꾸미기</b><small>나만의 별 만들기</small></button><button class="menu-card shop-card" id="openShop"><span class="menu-icon">♧</span><b>우주 상점</b><small>포인트로 혜택 교환</small></button></div></div><div class="section-divider"></div><div class="profile-meta"><span>✦ 오늘의 미션</span><span style="margin-left:auto;color:#d8c8ff">출석 체크 +10 P</span></div><p style="margin-top:auto;font-size:10px">지금은 우주를 준비하는 중이에요.</p></section>
-<section class="center" id="universe"><canvas id="stars"></canvas><div class="center-top"><span>✦ 함께 만드는 우리들의 우주</span><span>별 24개 관측 중</span></div><div class="demo-tag">SAMPLE UNIVERSE · 가상 데이터</div><div class="universe-legend"><span><i class="legend-dot me"></i> 나의 별</span><span><i class="legend-dot"></i> 친구들의 별</span><span>✧ 별을 눌러 관측하기</span></div><div class="hint">반짝이는 별들 사이에서 나의 먼지를 찾아보세요 ✧</div></section>
+<section class="center" id="universe"><canvas id="stars"></canvas><div class="center-top"><span>✦ 함께 만드는 우리들의 우주</span><span>별 24개 관측 중</span></div><div class="demo-tag">SAMPLE UNIVERSE · 가상 데이터</div><div class="zoom-controls" aria-label="우주 화면 확대 축소"><button id="zoomOut" aria-label="축소">−</button><span class="zoom-level" id="zoomLevel">100%</span><button id="zoomIn" aria-label="확대">+</button><button id="zoomReset" aria-label="초기화" style="font-size:11px">↺</button></div><div class="universe-legend"><span><i class="legend-dot me"></i> 나의 별</span><span><i class="legend-dot"></i> 친구들의 별</span><span>✧ 별을 눌러 관측하기</span></div><div class="hint">반짝이는 별들 사이에서 나의 먼지를 찾아보세요 ✧</div></section>
 <section class="panel side right"><div><div class="eyebrow">DAILY OBSERVATION</div><h1 style="font-size:19px">오늘의 반짝임</h1><p>오늘 가장 빛나는 친구는 누구일까요?</p></div>
 <div class="stat"><div class="stat-label">TODAY'S STAR</div><div class="stat-value" style="font-size:19px">달토끼 ✨</div><p>오늘 +85 우주먼지 획득!</p></div>
 <div><div class="rank-head"><div class="eyebrow">COSMIC RANKING</div><span>TOP 5</span></div><div class="rank-row"><span class="rank-no">01</span><span class="rank-name">🌙 달토끼</span><span class="rank-score">1,280</span></div><div class="rank-row"><span class="rank-no">02</span><span class="rank-name">🫧 소다별</span><span class="rank-score">1,145</span></div><div class="rank-row"><span class="rank-no">03</span><span class="rank-name">🐻 구름곰</span><span class="rank-score">980</span></div><div class="rank-row"><span class="rank-no">04</span><span class="rank-name">🍮 푸딩행성</span><span class="rank-score">860</span></div><div class="rank-row"><span class="rank-no">05</span><span class="rank-name">🌷 봄날먼지</span><span class="rank-score">745</span></div></div><button class="secondary" id="rankingToggle">오늘의 순위 보기　↗</button></section>
@@ -143,8 +161,32 @@ function draw(t){
 }
 resizeSpace();addEventListener('resize',resizeSpace);requestAnimationFrame(draw);
 const u=document.getElementById('universe');
-const sampleStudents=[["반짝먼지",680,"mine"],["달토끼",1280,""],["소다별",1145,""],["구름곰",980,""],["푸딩행성",860,""],["봄날먼지",745,""],["복숭아별",720,""],["초코혜성",690,""],["솜사탕",650,""],["별사탕",610,""],["우주고양이",590,""],["라벤더문",560,""],["반달곰",530,""],["핑크구름",510,""],["밀키웨이",480,""],["작은혜성",450,""],["민트초코",420,""],["달빛소다",390,""],["꼬마별",360,""],["구름젤리",330,""],["은하수",300,""],["밤하늘",270,""],["오로라",240,""],["별가루",210,""]];
-sampleStudents.forEach((student,i)=>{const d=document.createElement('i');d.className='dust '+student[2];d.style.left=(5+Math.random()*90)+'%';d.style.top=(12+Math.random()*76)+'%';d.style.animationDelay=(-Math.random()*4)+'s';d.title=student[0]+' · '+student[1].toLocaleString()+' pt';u.appendChild(d);if(i<5||student[2]==='mine'){const label=document.createElement('span');label.className='dust-label';label.textContent=student[0];label.style.left=d.style.left;label.style.top=d.style.top;u.appendChild(label)}});
+const world=document.createElement('div');world.id='universeWorld';u.appendChild(world);
+const dustPalette=[
+ ['#fff0c8','#e7a45d','#ffc56e'],['#f4ddff','#bb83ed','#d9a6ff'],['#dffaff','#64c8ee','#83e7ff'],
+ ['#ffe0ed','#e982b8','#ff9dcc'],['#ddfff0','#63c6a4','#8cf0cf'],['#e0e8ff','#819be9','#a9c2ff'],
+ ['#fff0d8','#dc9c78','#ffca9b'],['#f0e1ff','#9d84df','#c2a8ff'],['#e2f7ff','#5ca8d6','#8ddcff'],
+ ['#fff4b8','#d9bb55','#ffe477'],['#fbe1ff','#d17cc4','#f6a9e9'],['#dcf5ec','#6da9a0','#a4e2d0']
+];
+const forms=['form-round','form-crystal','form-star','form-heart','form-ring','form-comet'];
+function addDust(name,points,isMine=false,index=0){
+ const palette=dustPalette[index%dustPalette.length],form=forms[(index*7+Math.floor(Math.random()*forms.length))%forms.length];
+ const d=document.createElement('i');d.className='dust '+form+(isMine?' mine':'');
+ d.style.setProperty('--dust-core',palette[0]);d.style.setProperty('--dust-mid',palette[1]);d.style.setProperty('--dust-glow',palette[2]);
+ const x=5+Math.random()*90,y=12+Math.random()*76;d.style.left=x+'%';d.style.top=y+'%';
+ const size=isMine?17:6+Math.random()*9;d.style.width=size+'px';d.style.height=size+'px';d.style.animationDelay=(-Math.random()*4)+'s';
+ d.title=name+' · '+Number(points||0).toLocaleString()+' pt';world.appendChild(d);
+ const label=document.createElement('span');label.className='dust-label';label.textContent=name;label.style.left=x+'%';label.style.top=y+'%';world.appendChild(label);
+ d.addEventListener('click',()=>{u.classList.add('show-labels');label.style.display='block';setTimeout(()=>{if(zoom<2.35)label.style.display='none'},2200)});
+}
+const sampleStudents=[["반짝먼지",680],["달토끼",1280],["소다별",1145],["구름곰",980],["푸딩행성",860],["봄날먼지",745],["복숭아별",720],["초코혜성",690],["솜사탕",650],["별사탕",610],["우주고양이",590],["라벤더문",560],["반달곰",530],["핑크구름",510],["밀키웨이",480],["작은혜성",450],["민트초코",420],["달빛소다",390],["꼬마별",360],["구름젤리",330],["은하수",300],["밤하늘",270],["오로라",240],["별가루",210]];
+sampleStudents.forEach((student,i)=>addDust(student[0],student[1],i===0,i));
+let zoom=1;const minZoom=1,maxZoom=4.2;
+function setZoom(next){zoom=Math.max(minZoom,Math.min(maxZoom,next));world.style.transform='scale('+zoom+')';document.getElementById('zoomLevel').textContent=Math.round(zoom*100)+'%';u.classList.toggle('show-labels',zoom>=2.35)}
+document.getElementById('zoomIn').addEventListener('click',()=>setZoom(zoom+.35));
+document.getElementById('zoomOut').addEventListener('click',()=>setZoom(zoom-.35));
+document.getElementById('zoomReset').addEventListener('click',()=>setZoom(1));
+u.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZoom(zoom+(e.deltaY<0?.15:-.15))}},{passive:false});
 
 
 // Google Sheets public-data connection (JSONP keeps the public display read-only).
@@ -154,12 +196,8 @@ const DYB_API_URL='https://script.google.com/macros/s/AKfycbxi_TXRJY3q_ssaM7QUKQ
  window[cb]=data=>{
   try{
    if(data&&data.ok&&Array.isArray(data.students)&&data.students.length){
-    u.querySelectorAll('.dust,.dust-label').forEach(el=>el.remove());
-    data.students.forEach((student,i)=>{
-     const d=document.createElement('i');d.className='dust'+(i===0?' mine':'');
-     d.style.left=(5+Math.random()*90)+'%';d.style.top=(12+Math.random()*76)+'%';d.style.animationDelay=(-Math.random()*4)+'s';d.title=student.nickname;u.appendChild(d);
-     if(i<8){const label=document.createElement('span');label.className='dust-label';label.textContent=student.nickname;label.style.left=d.style.left;label.style.top=d.style.top;u.appendChild(label);}
-    });
+    world.querySelectorAll('.dust,.dust-label').forEach(el=>el.remove());
+    data.students.forEach((student,i)=>addDust(student.nickname,student.points||0,i===0,i));
     const count=u.querySelector('.center-top span:last-child');if(count)count.textContent='별 '+data.students.length+'개 관측 중';
     const tag=document.querySelector('.demo-tag');if(tag)tag.textContent='LIVE UNIVERSE · 실시간 등록 별';
    }
