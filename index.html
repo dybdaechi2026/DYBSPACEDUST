@@ -67,19 +67,37 @@ button.secondary{color:#dedaff;background:#ffffff10;border:1px solid #c7c4ff44;b
 <script>
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
 const universe=document.getElementById('universe');
-let stars=[],clouds=[];
+let stars=[],clouds=[],dustLanes=[];
 function resizeSpace(){
  const w=universe.clientWidth,h=universe.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
  canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
- clouds=[];
- const palettes=[['#4fc4d8','#286f91'],['#6b8ed0','#304e86'],['#9b78c5','#4a3b78'],['#d2a16a','#74516b']];
- for(let i=0;i<34;i++){const p=palettes[i%palettes.length];clouds.push({x:Math.random()*w,y:Math.random()*h,rx:55+Math.random()*150,ry:35+Math.random()*100,c:p[0],a:.035+Math.random()*.055,rot:Math.random()*Math.PI})}
- stars=Array.from({length:Math.min(1800,Math.floor(w*h/170))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.05+.18,a:.25+Math.random()*.7,h:[38,48,190,200,210,225,275,290][Math.floor(Math.random()*8)],phase:Math.random()*6.28,spike:Math.random()<.08}));
+ const colors=['80,211,224','54,151,190','74,119,186','116,103,178','177,139,194','220,174,125'];
+ clouds=Array.from({length:85},()=>({x:Math.random()*w,y:Math.random()*h,rx:45+Math.random()*170,ry:22+Math.random()*100,c:colors[Math.floor(Math.random()*colors.length)],a:.035+Math.random()*.075,rot:Math.random()*Math.PI}));
+ dustLanes=Array.from({length:9},()=>({x:Math.random()*w,y:Math.random()*h,rx:100+Math.random()*170,ry:20+Math.random()*45,rot:Math.random()*Math.PI}));
+ stars=Array.from({length:Math.min(2100,Math.floor(w*h/130))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.05+.15,a:.25+Math.random()*.72,h:[38,43,48,190,200,210,220,275,290][Math.floor(Math.random()*9)],phase:Math.random()*6.28,spike:Math.random()<.055}));
 }
 function draw(t){
  const w=universe.clientWidth,h=universe.clientHeight;ctx.clearRect(0,0,w,h);
- for(const n of clouds){const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.rx);g.addColorStop(0,n.c+n.a.toString(16).slice(2));g.addColorStop(1,'transparent');ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.rot);ctx.scale(1,n.ry/n.rx);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,n.rx,0,Math.PI*2);ctx.fill();ctx.restore()}
- for(const q of stars){const tw=.72+.28*Math.sin(t/1100+q.phase);ctx.globalAlpha=q.a*tw;ctx.fillStyle=q.h<100?'#ffe6b5':q.h<220?'#a9edff':q.h<260?'#c5d5ff':'#e7c5ff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=q.spike?9:2;ctx.beginPath();ctx.arc(q.x,q.y,q.r*(q.spike?1.6:1),0,Math.PI*2);ctx.fill();if(q.spike){ctx.globalAlpha=.45*tw;ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(q.x-7,q.y);ctx.lineTo(q.x+7,q.y);ctx.moveTo(q.x,q.y-7);ctx.lineTo(q.x,q.y+7);ctx.stroke()}}
+ // Layered nebula clouds: broad color fields with smaller luminous wisps.
+ for(const n of clouds){
+  const g=ctx.createRadialGradient(0,0,0,0,0,n.rx);
+  g.addColorStop(0,'rgba('+n.c+','+n.a+')');g.addColorStop(.38,'rgba('+n.c+','+(n.a*.55)+')');g.addColorStop(1,'rgba('+n.c+',0)');
+  ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.rot);ctx.scale(1,n.ry/n.rx);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,n.rx,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+ // Subtle dark gas lanes give the nebula depth and mottled texture.
+ for(const n of dustLanes){
+  const g=ctx.createRadialGradient(0,0,0,0,0,n.rx);
+  g.addColorStop(0,'rgba(3,10,28,.34)');g.addColorStop(1,'rgba(3,10,28,0)');
+  ctx.save();ctx.translate(n.x,n.y);ctx.rotate(n.rot);ctx.scale(1,n.ry/n.rx);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,n.rx,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+ // Fine star dust.
+ for(const q of stars){
+  const tw=.72+.28*Math.sin(t/1100+q.phase);
+  const color=q.h<100?'#ffe2ad':q.h<220?'#a9edff':q.h<260?'#c6d8ff':'#e8c7ff';
+  ctx.globalAlpha=q.a*tw;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=q.spike?9:2;
+  ctx.beginPath();ctx.arc(q.x,q.y,q.r*(q.spike?1.5:1),0,Math.PI*2);ctx.fill();
+  if(q.spike){ctx.globalAlpha=.48*tw;ctx.strokeStyle=color;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(q.x-7,q.y);ctx.lineTo(q.x+7,q.y);ctx.moveTo(q.x,q.y-7);ctx.lineTo(q.x,q.y+7);ctx.stroke()}
+ }
  ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(draw);
 }
 resizeSpace();addEventListener('resize',resizeSpace);requestAnimationFrame(draw);
